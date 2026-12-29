@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>የወደድኳቸው - የግጥም መንደር</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles/styles.css">
+    <style>
+        .favorites-page {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .filters-section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .filters-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 10px 20px;
+            border: 2px solid var(--primary);
+            background: transparent;
+            color: var(--primary);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .filter-tab.active,
+        .filter-tab:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--background);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .favorite-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .favorite-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .favorite-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, var(--accent), #ff6b6b);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .favorite-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .favorite-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .favorite-card:hover .favorite-image img {
+            transform: scale(1.05);
+        }
+
+        .favorite-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .favorite-card:hover .favorite-overlay {
+            opacity: 1;
+        }
+
+        .favorite-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn-small {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            color: var(--primary);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .action-btn-small:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .favorite-info {
+            padding: 20px;
+        }
+
+        .favorite-title {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .favorite-author {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .favorite-excerpt {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .favorite-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .favorite-date {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .empty-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .empty-description {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .explore-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 25px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: var(--transition);
+        }
+
+        .explore-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .filters-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .filter-tabs {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stats-overview {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .favorites-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .favorite-meta {
+                flex-direction: column;
+                gap: 5px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-feather-alt logo-icon"></i>
+                    <span class="logo-text">የግጥም መንደር</span>
+                </a>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="pdf.html" class="nav-item">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>PDF መጫን</span>
+                </a>
+                <a href="about.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>ስለ እኛ</span>
+                </a>
+                <a href="contact.html" class="nav-item">
+                    <i class="fas fa-comment"></i>
+                    <span>ለአስተያየት</span>
+                </a>
+                <a href="follow.html" class="nav-item">
+                    <i class="fas fa-heart"></i>
+                    <span>ይከተሉን</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Favorites Page -->
+    <section class="favorites-page">
+        <div class="page-header">
+            <h1 class="section-title">የወደድኳቸው ግጥሞች</h1>
+            <p class="hero-subtitle">ያስቀመጡት እና የወደዷቸው ግጥሞች በአንድ ቦታ</p>
+        </div>
+
+        <!-- Filters Section -->
+        <div class="filters-section">
+            <div class="filters-header">
+                <h3 style="color: var(--text); margin: 0;">የእኔ ስብስብ</h3>
+                <div class="filter-tabs">
+                    <button class="filter-tab active">ሁሉም</button>
+                    <button class="filter-tab">ተወዳጅ</button>
+                    <button class="filter-tab">ተቀምጠው</button>
+                    <button class="filter-tab">የቅርብ ጊዜ</button>
+                </div>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">ጠቅላላ ግጥሞች</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">ተወዳጅ ተደርገዋል</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">ተቀምጠዋል</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">የቅርብ ጊዜ</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Favorites Grid -->
+        <div class="favorites-grid" id="favoritesGrid">
+            <!-- Favorite items will be loaded here -->
+        </div>
+
+        <!-- Empty State (initially hidden) -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-icon">
+                <i class="far fa-heart"></i>
+            </div>
+            <h3 class="empty-title">እስካሁን ምንም አልወደድኩም</h3>
+            <p class="empty-description">
+                የሚወዷቸውን ግጥሞች በመውደድ ወይም በማስቀመጥ እዚህ ያከማቹ። የወደዷቸው ግጥሞች በዚህ ገጽ ላይ ይታያሉ።
+            </p>
+            <a href="../index.html" class="explore-btn">
+                <i class="fas fa-search"></i>
+                ግጥሞችን ያስሱ
+            </a>
+        </div>
+    </section>
+
+    <!-- Fixed Footer Navigation -->
+    <footer class="footer-nav">
+        <div class="footer-nav-container">
+            <a href="../index.html" class="footer-nav-item">
+                <i class="fas fa-home"></i>
+                <span>መነሻ</span>
+            </a>
+            <a href="categories.html" class="footer-nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>ምድቦች</span>
+            </a>
+            <a href="favorites.html" class="footer-nav-item active">
+                <i class="fas fa-heart"></i>
+                <span>የወደድኳቸው</span>
+            </a>
+            <a href="profile.html" class="footer-nav-item">
+                <i class="fas fa-user"></i>
+                <span>መለያ</span>
+            </a>
+        </div>
+    </footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+<script src="../firebase-config.js"></script>
+<script src="../auth-service.js"></script>
+<script src="../data-service.js"></script>
+<script>
+    function escapeHtml(s) {
+        return String(s || '').replace(/[&<>"']/g, c => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+    }
+
+    function getPoemUrl(poemId) {
+        const id = String(poemId);
+        if (id.startsWith('last') || id.startsWith('write')) return `Write/${id}.html`;
+        if (id.includes('/')) return id;
+        return `${id}.html`;
+    }
+
+    async function loadFavorites() {
+        if (typeof authService !== 'undefined' && authService.ready) await authService.ready();
+        const grid = document.getElementById('favoritesGrid');
+        const empty = document.getElementById('emptyState');
+        if (typeof poemDataService === 'undefined') {
+            grid.innerHTML = '<p style="text-align:center">እባክዎ እንደገና ይጫኑ።</p>';
+            return;
+        }
+        const favs = await poemDataService.getFavoriteDetails();
+        if (!favs.length) {
+            grid.style.display = 'none';
+            empty.style.display = 'block';
+            return;
+        }
+        empty.style.display = 'none';
+        grid.style.display = 'grid';
+        grid.innerHTML = favs.map(fav => `
+            <div class="favorite-card">
+                <div class="favorite-badge" style="background: var(--accent)">ተቀምጧል</div>
+                <div class="favorite-image">
+                    <img src="${fav.image || '../img/default-poem.jpg'}" alt="${escapeHtml(fav.title)}">
+                    <div class="favorite-overlay">
+                        <div class="favorite-actions">
+                            <button class="action-btn-small" onclick="removeFav('${fav.poemId}', event)">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <button class="action-btn-small" onclick="location.href='${getPoemUrl(fav.poemId)}'">
+                                <i class="fas fa-book-open"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="favorite-info">
+                    <h3 class="favorite-title">${escapeHtml(fav.title || 'Poem')}</h3>
+                    <div class="favorite-author">በ ${escapeHtml(fav.author || 'Unknown')}</div>
+                    <p class="favorite-excerpt">${escapeHtml(fav.excerpt || '')}</p>
+                </div>
+            </div>`).join('');
+    }
+
+    async function removeFav(poemId, ev) {
+        if (ev) ev.stopPropagation();
+        if (!confirm('ይህን ግጥም ከተቀመጡት ማስወገድ ትፈልጋለህ?')) return;
+        await poemDataService.toggleFavorite(poemId);
+        loadFavorites();
+    }
+
+    document.addEventListener('DOMContentLoaded', loadFavorites);
+</script>
+    <script src="../styles/script.js"></script>
+</body>
+</html>

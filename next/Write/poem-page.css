@@ -1,0 +1,504 @@
+/* ============ MODERN POEM PAGE STYLES ============ */
+
+/* Reading Progress Bar */
+.reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    z-index: 1000;
+    transition: width 0.1s ease-out;
+    box-shadow: 0 0 10px rgba(142, 68, 173, 0.5);
+}
+
+/* Page Layout */
+.poem-detail-page {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px 20px 120px;
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+.breadcrumb a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+.breadcrumb a:hover { text-decoration: underline; }
+
+/* ============ POEM ARTICLE ============ */
+.poem-article {
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+.poem-article::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+}
+
+/* Poem Header */
+.poem-header-modern {
+    margin-bottom: 35px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.poem-category {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: rgba(142, 68, 173, 0.1);
+    color: var(--primary);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.poem-title-modern {
+    font-size: 2.2rem;
+    line-height: 1.3;
+    color: var(--text);
+    margin-bottom: 20px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.poem-meta-modern {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.poem-author-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.author-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(142, 68, 173, 0.3);
+}
+
+.author-name {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 1rem;
+}
+
+.author-badge {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-top: 2px;
+}
+
+.poem-stats-quick {
+    display: flex;
+    gap: 20px;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+.poem-stats-quick span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* ============ POEM CONTENT ============ */
+.poem-content-modern {
+    font-size: 1.15rem;
+    line-height: 2.2;
+    color: var(--text);
+    padding: 20px 0 40px;
+    text-align: center;
+    font-family: 'Noto Serif Ethiopic', 'Segoe UI', serif;
+    letter-spacing: 0.3px;
+}
+
+.poem-content-modern p {
+    margin-bottom: 25px;
+}
+
+.poem-content-modern .poem-refrain {
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--primary);
+    padding: 15px 0;
+    position: relative;
+}
+
+.poem-content-modern .poem-refrain::before,
+.poem-content-modern .poem-refrain::after {
+    content: '❦';
+    color: var(--secondary);
+    font-size: 1rem;
+    margin: 0 10px;
+    opacity: 0.6;
+}
+
+/* ============ ACTION BAR ============ */
+.poem-actions-modern {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 25px 0 10px;
+    border-top: 1px solid #f0f0f0;
+    flex-wrap: wrap;
+}
+
+.action-btn-modern {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border: 2px solid #e8f0fe;
+    background: white;
+    color: var(--text-light);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    font-weight: 500;
+    font-family: inherit;
+    user-select: none;
+}
+
+.action-btn-modern:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    color: var(--primary);
+    box-shadow: 0 4px 12px rgba(142, 68, 173, 0.15);
+}
+
+.action-btn-modern:active {
+    transform: translateY(0);
+}
+
+/* Liked state */
+.action-btn-modern.liked {
+    background: linear-gradient(135deg, #ff6b6b, #e74c3c);
+    color: white;
+    border-color: transparent;
+}
+.action-btn-modern.liked:hover {
+    color: white;
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+}
+
+/* Favorited state */
+.action-btn-modern.favorited {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: white;
+    border-color: transparent;
+}
+.action-btn-modern.favorited:hover {
+    color: white;
+    box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+}
+
+/* Heart beat animation */
+.action-btn-modern.liked i {
+    animation: heartBeat 0.6s ease;
+}
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.4); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* Copy button success */
+.action-btn-modern.copy-success {
+    background: #27ae60;
+    color: white;
+    border-color: transparent;
+}
+
+/* ============ TAGS ============ */
+.poem-tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top: 1px solid #f0f0f0;
+}
+
+.poem-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 14px;
+    background: var(--background);
+    color: var(--text-light);
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: var(--transition);
+}
+.poem-tag:hover {
+    background: rgba(142, 68, 173, 0.1);
+    color: var(--primary);
+}
+
+/* ============ AUTHOR CARD ============ */
+.author-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.author-card-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(142, 68, 173, 0.3);
+}
+
+.author-card-info {
+    flex: 1;
+    min-width: 180px;
+}
+.author-card-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+    color: var(--text);
+}
+.author-card-bio {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.author-follow-btn {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.author-follow-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(142, 68, 173, 0.4);
+}
+
+/* ============ RELATED POEMS ============ */
+.related-poems {
+    margin-top: 40px;
+}
+
+.related-title {
+    font-size: 1.4rem;
+    color: var(--text);
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.related-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    transition: var(--transition);
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+.related-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+.related-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+.related-card-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+.related-card-author {
+    font-size: 0.85rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+.related-card-excerpt {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.5;
+}
+
+/* ============ SHARE MODAL ============ */
+.share-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.share-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--background);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    text-align: left;
+}
+.share-option:hover {
+    border-color: var(--primary);
+    background: rgba(142, 68, 173, 0.05);
+    transform: translateY(-2px);
+}
+.share-option i {
+    font-size: 1.3rem;
+    width: 24px;
+    text-align: center;
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 768px) {
+    .poem-detail-page {
+        padding: 20px 15px 120px;
+    }
+    .poem-article {
+        padding: 25px 20px;
+        border-radius: 18px;
+    }
+    .poem-title-modern {
+        font-size: 1.6rem;
+    }
+    .poem-content-modern {
+        font-size: 1.05rem;
+        line-height: 2;
+    }
+    .poem-meta-modern {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .action-btn-modern {
+        padding: 10px 16px;
+        font-size: 0.85rem;
+    }
+    .action-btn-modern span {
+        font-size: 0.85rem;
+    }
+    .author-card {
+        padding: 20px;
+        flex-direction: column;
+        text-align: center;
+    }
+    .author-follow-btn {
+        width: 100%;
+        justify-content: center;
+    }
+    .related-grid {
+        grid-template-columns: 1fr;
+    }
+    .share-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .poem-title-modern {
+        font-size: 1.4rem;
+    }
+    .poem-content-modern {
+        font-size: 1rem;
+    }
+    .action-btn-modern {
+        padding: 8px 12px;
+        flex: 1;
+        justify-content: center;
+        min-width: 0;
+    }
+    .action-btn-modern span {
+        font-size: 0.78rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .poem-actions-modern {
+        gap: 6px;
+    }
+}

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>የግጥም መንደር - ዘመናዊ የግጥም መተግበሪያ</title>
+    <link rel="icon" type="image" href="img/logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="auth-styles.css">
+    <style>
+        /* Fix Poem Actions for Mobile */
+.poem-actions {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid #eee;
+    flex-wrap: nowrap; /* Prevent wrapping */
+    gap: 5px; /* Small gap between buttons */
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: var(--transition);
+    padding: 8px 12px;
+    border-radius: 20px;
+    flex: 1; /* Make buttons equal width */
+    min-width: 0; /* Allow shrinking */
+    justify-content: center;
+    white-space: nowrap; /* Prevent text wrapping */
+    font-size: 0.9rem;
+}
+
+.action-btn i {
+    flex-shrink: 0; /* Prevent icon from shrinking */
+}
+
+.action-btn span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Mobile-specific styles for poem actions */
+@media (max-width: 480px) {
+    .poem-actions {
+        padding: 12px 15px;
+        gap: 3px;
+    }
+    
+    .action-btn {
+        padding: 6px 8px;
+        font-size: 0.8rem;
+        gap: 5px;
+    }
+    
+    .action-btn i {
+        font-size: 0.9rem;
+    }
+    
+    /* Hide text on very small screens, show only icons */
+    @media (max-width: 360px) {
+        .action-btn span {
+            display: none;
+        }
+        
+        .action-btn {
+            padding: 8px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+        }
+        
+        .action-btn i {
+            margin: 0;
+        }
+    }
+}
+
+/* Ensure featured poem actions are also responsive */
+.featured-poem .poem-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
+}
+
+/* Popular poem stats - ensure horizontal layout */
+.popular-poem-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+    flex-wrap: nowrap;
+    gap: 10px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-light);
+    font-size: 0.85rem;
+    flex: 1;
+    justify-content: center;
+    min-width: 0;
+}
+
+.stat-item span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    .popular-poem-stats {
+        gap: 5px;
+    }
+    
+    .stat-item {
+        font-size: 0.8rem;
+    }
+    
+    .stat-item span {
+        font-size: 0.75rem;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Header -->
+<header class="header">
+    <div class="header-container">
+        <div class="logo">
+            <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-feather-alt logo-icon"></i>
+                <span class="logo-text">የግጥም መንደር</span>
+            </a>
+        </div>
+        
+        <!-- Desktop Navigation -->
+        <nav class="nav-menu" id="navMenu">
+            <a href="next/pdf.html" class="nav-item">
+                <i class="fas fa-file-pdf"></i>
+                <span>PDF መጫን</span>
+            </a>
+            <a href="next/about.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>ስለ እኛ</span>
+            </a>
+            <a href="next/contact.html" class="nav-item">
+                <i class="fas fa-comment"></i>
+                <span>ለአስተያየት</span>
+            </a>
+            <a href="next/follow.html" class="nav-item">
+                <i class="fas fa-heart"></i>
+                <span>ይከተሉን</span>
+            </a>
+            
+            <!-- Auth Buttons -->
+            <button id="registerBtn" onclick="openAuthModal()">
+                <i class="fas fa-user-plus"></i>
+                <span>መዝግብ</span>
+            </button>
+            
+            <div id="userMenu">
+                <div class="user-avatar-small" onclick="toggleUserMenu()">
+                    <span>U</span>
+                </div>
+            </div>
+        </nav>
+
+        <button class="nav-toggle" id="navToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+</header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">የኢትዮጵያ ግጥም መዝገበ ዕውቀት</h1>
+            <p class="hero-subtitle">ከታዋቂ ገጣሚዎች የተመረጡ ግጥሞችን ያንብቡ እና ይወዱ</p>
+            
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="ግጥም ወይም ገጣሚ ይፈልጉ...">
+                <button class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">የግጥም ምድቦች</h2>
+            <div class="categories-grid">
+                <a href="next/category-country.html" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-flag"></i>
+                    </div>
+                    <h3>ስለ ሀገር</h3>
+                    <p>24 ግጥሞች</p>
+                </a>
+                
+                <a href="next/category-love.html" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>ስለ ፍቅር</h3>
+                    <p>18 ግጥሞች</p>
+                </a>
+                
+                <a href="next/category-family.html" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3>ስለ ቤተሰብ</h3>
+                    <p>32 ግጥሞች</p>
+                </a>
+                
+                <a href="next/category-education.html" class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>ስለ ትምህርት</h3>
+                    <p>15 ግጥሞች</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Poems -->
+    <section class="featured">
+        <div class="container">
+            <div class="featured-header">
+                <h2 class="section-title">የቀን ግጥም</h2>
+                <div class="auto-update-info">
+                    <i class="fas fa-sync-alt"></i>
+                    <span>በየ24 ሰዓት የሚታደሱ</span>
+                </div>
+            </div>
+            
+            <div class="featured-poems-container">
+                <div class="poem-card featured-poem" id="currentFeaturedPoem">
+                    <div class="poem-header">
+                        <div class="poem-title-container">
+                            <h3 class="poem-title">ኢትዮጵያ</h3>
+                            <span class="featured-badge">የቀን ግጥም</span>
+                        </div>
+                        <span class="poet-name">በ ቀነኒሳ ገብረ መድህን</span>
+                    </div>
+                    <div class="poem-content">
+                        <p>ኢትዮጵያ ሀገሬ እንደ እናት ሆነሽ ለኔ<br>
+                        በደምህ ለተረገመው ነፃነት ስምህ ይብራ<br>
+                        ከጎኔ ተነሺ እንደ ቀድሞዋ እርሺ<br>
+                        ልጆችሽ አንቺን ይወዳሉ እስከ መጨረሻ ሕይወት</p>
+                    </div>
+                    <div class="poem-actions">
+                        <button class="action-btn like-btn" data-likes="125">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">125</span>
+                        </button>
+                        <button class="action-btn share-btn">
+                            <i class="fas fa-share"></i>
+                            <span>አጋራ</span>
+                        </button>
+                        <button class="action-btn favorite-btn">
+                            <i class="far fa-bookmark"></i>
+                            <span>አስቀምጥ</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Most Popular Poems Section -->
+    <section class="popular-poems">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">በጣም የሚወደዱ ግጥሞች</h2>
+                <div class="section-controls">
+                    <button class="control-btn prev-btn">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="control-btn next-btn">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="popular-carousel">
+                <div class="carousel-track" id="popularCarousel">
+                    <!-- Popular poem cards will be inserted here by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="carousel-indicators" id="carouselIndicators">
+                <!-- Indicators will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Poems Grid -->
+    <main class="main-content">
+        <div class="container">
+            <h2 class="section-title">ሁሉም ግጥሞች</h2>
+            <div class="poems-grid">
+                <!-- Poem 1 -->
+                <div class="poem-card">
+                    <a href="next/next.html" class="poem-link">
+                        <div class="poem-image">
+                            <img src="img/1.jpg" alt="ስለ ሀገር">
+                            <div class="poem-overlay">
+                                <span class="read-more">ለማንበብ</span>
+                            </div>
+                        </div>
+                        <div class="poem-info">
+                            <h3 class="poem-title">ስለ ሀገር</h3>
+                            <p class="poem-excerpt">የሀገር ፍቅር እና ኩራት የሚያሳዩ ግጥሞች</p>
+                            <div class="poem-meta">
+                                <span class="poet">በ ተለያዩ ገጣሚዎች</span>
+                                <span class="poem-date"><i class="far fa-calendar"></i> 12 ግጥሞች</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Poem 2 -->
+                <div class="poem-card">
+                    <a href="next/next2.html" class="poem-link">
+                        <div class="poem-image">
+                            <img src="img/2.jpg" alt="ስለ እናት">
+                            <div class="poem-overlay">
+                                <span class="read-more">ለማንበብ</span>
+                            </div>
+                        </div>
+                        <div class="poem-info">
+                            <h3 class="poem-title">ስለ እናት</h3>
+                            <p class="poem-excerpt">ለእናት ፍቅር የተጻፉ ልዩ ግጥሞች</p>
+                            <div class="poem-meta">
+                                <span class="poet">በ ተለያዩ ገጣሚዎች</span>
+                                <span class="poem-date"><i class="far fa-calendar"></i> 8 ግጥሞች</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Poem 3 -->
+                <div class="poem-card">
+                    <a href="next/next7.html" class="poem-link">
+                        <div class="poem-image">
+                            <img src="img/3.jpg" alt="ስለ ፍቅር">
+                            <div class="poem-overlay">
+                                <span class="read-more">ለማንበብ</span>
+                            </div>
+                        </div>
+                        <div class="poem-info">
+                            <h3 class="poem-title">ስለ ፍቅር</h3>
+                            <p class="poem-excerpt">የፍቅር ስሜትን የሚገልጹ ግጥሞች</p>
+                            <div class="poem-meta">
+                                <span class="poet">በ ተለያዩ ገጣሚዎች</span>
+                                <span class="poem-date"><i class="far fa-calendar"></i> 15 ግጥሞች</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Add more poem cards as needed -->
+            </div>
+            
+            <div class="load-more-container">
+                <a href="next/all-poems.html" class="load-more-btn">
+                    <span>ሁሉንም ግጥሞች ይመልከቱ</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Fixed Footer Navigation -->
+    <footer class="footer-nav">
+        <div class="footer-nav-container">
+            <a href="index.html" class="footer-nav-item active">
+                <i class="fas fa-home"></i>
+                <span>መነሻ</span>
+            </a>
+            <a href="next/categories.html" class="footer-nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>ምድቦች</span>
+            </a>
+            <a href="next/favorites.html" class="footer-nav-item">
+                <i class="fas fa-heart"></i>
+                <span>የወደድኳቸው</span>
+            </a>
+            <a href="next/profile.html" class="footer-nav-item">
+                <i class="fas fa-user"></i>
+                <span>መለያ</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <a href="next/download.html" class="fab">
+        <i class="fas fa-download"></i>
+    </a>
+
+    <!-- Share Modal -->
+    <div class="modal" id="shareModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>ግጥሙን አጋራ</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="share-options">
+                    <button class="share-option">
+                        <i class="fab fa-facebook"></i>
+                        <span>ፌስቡክ</span>
+                    </button>
+                    <button class="share-option">
+                        <i class="fab fa-telegram"></i>
+                        <span>ቴሌግራም</span>
+                    </button>
+                    <button class="share-option">
+                        <i class="fab fa-twitter"></i>
+                        <span>ትዊተር</span>
+                    </button>
+                    <button class="share-option">
+                        <i class="fas fa-link"></i>
+                        <span>ሊንክ ገልብጥ</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- Modern Auth Modal -->
+<div class="modal auth-modal" id="authModal">
+    <div class="modal-content">
+        <div class="auth-header">
+            <h3 id="authModalTitle">መለያ ይፍጠሩ</h3>
+            <p id="authDescription">የግጥም መንደርን ለማግኘት መለያ ይፍጠሩ</p>
+        </div>
+        <div class="auth-body">
+            <!-- Register Form -->
+            <div class="auth-form active" id="registerForm">
+                <div class="form-group">
+                    <label class="form-label">ሙሉ ስም</label>
+                    <input type="text" id="registerName" class="form-input" placeholder="ሙሉ ስምህ" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">ኢሜይል</label>
+                    <input type="email" id="registerEmail" class="form-input" placeholder="example@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">የይለፍ ቃል</label>
+                    <input type="password" id="registerPassword" class="form-input" placeholder="የይለፍ ቃል (ቢያንስ 6 ፊደሎች)" required>
+                </div>
+                <button class="auth-btn primary" onclick="registerWithEmail()">
+                    <i class="fas fa-user-plus"></i>
+                    መለያ ይፍጠሩ
+                </button>
+                
+                <div class="auth-footer">
+                    <p>ቀድሞውኑ መለያ አለህ? 
+                        <button class="auth-switch" onclick="showLoginForm()">ወደ መለያህ ግባ</button>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Login Form (Hidden by default) -->
+            <div class="auth-form" id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">ኢሜይል</label>
+                    <input type="email" id="loginEmail" class="form-input" placeholder="example@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">የይለፍ ቃል</label>
+                    <input type="password" id="loginPassword" class="form-input" placeholder="የይለፍ ቃልህ" required>
+                </div>
+                <button class="auth-btn primary" onclick="loginWithEmail()">
+                    <i class="fas fa-sign-in-alt"></i>
+                    ወደ መለያህ ግባ
+                </button>
+                
+                <div class="auth-footer">
+                    <p>መለያ የሎትም? 
+                        <button class="auth-switch" onclick="showRegisterForm()">መለያ ይፍጠሩ</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="user-menu-items">
+    <a href="next/profile.html" class="user-menu-item">
+        <i class="fas fa-user"></i> መለያ
+    </a>
+    <a href="next/favorites.html" class="user-menu-item">
+        <i class="fas fa-heart"></i> የወደድኳቸው
+    </a>
+    <!-- NEW -->
+    <a href="next/reading-history.html" class="user-menu-item">
+        <i class="fas fa-history"></i> የንባብ ታሪክ
+    </a>
+    <div class="user-menu-divider"></div>
+    <button class="user-menu-item logout-btn" onclick="logout()">
+        <i class="fas fa-sign-out-alt"></i> ውጣ
+    </button>
+</div>
+
+<!-- At the bottom of <body>, REPLACE the script section with: -->
+<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-storage-compat.js"></script>
+
+<!-- CRITICAL: firebase-config MUST come first -->
+<script src="firebase-config.js"></script>
+<script src="auth-service.js"></script>
+<script src="auth-handlers.js"></script>
+<script src="data-service.js"></script>
+<script src="history-service.js"></script>
+<script src="styles/script.js"></script>
+
+<script>
+// Register service worker
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js')
+            .then(reg => console.log('✅ SW registered:', reg.scope))
+            .catch(err => console.warn('SW failed:', err));
+    });
+}
+
+// Track daily history for homepage
+document.addEventListener('DOMContentLoaded', async () => {
+    if (typeof historyService !== 'undefined' && typeof authService !== 'undefined') {
+        await authService.ready();
+        // Optional: show recently read on homepage
+        const recent = await historyService.getRecentlyRead(3);
+        console.log('📚 Recently read:', recent.length, 'poems');
+    }
+});
+</script>
+</body>
+</html>

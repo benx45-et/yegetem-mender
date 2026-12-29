@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ይቺ ናት የኔ እናት - የግጥም መንደር</title>
+    <meta name="description" content="ይቺ ናት የኔ እናት - በ ቤተልሄም ሚካኤል የተጻፈ ግጥም">
+
+    <!-- Open Graph for sharing -->
+    <meta property="og:title" content="ይቺ ናት የኔ እናት">
+    <meta property="og:description" content="በ ቤተልሄም ሚካኤል የተጻፈ ግጥም">
+    <meta property="og:type" content="article">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../styles/styles.css">
+    <link rel="stylesheet" href="../../auth-styles.css">
+    <link rel="stylesheet" href="poem-page.css">
+
+    <!-- Structured data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        "name": "ይቺ ናት የኔ እናት",
+        "author": { "@type": "Person", "name": "ቤተልሄም ሚካኤል" },
+        "inLanguage": "am",
+        "genre": "Poetry"
+    }
+    </script>
+</head>
+<body data-poem-id="last1" data-poem-title="ይቺ ናት የኔ እናት">
+
+    <!-- Reading Progress Bar -->
+    <div class="reading-progress" id="readingProgress"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-feather-alt logo-icon"></i>
+                    <span class="logo-text">የግጥም መንደር</span>
+                </a>
+            </div>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="../index.html" class="nav-item">
+                    <i class="fas fa-home"></i><span>መነሻ</span>
+                </a>
+                <a href="categories.html" class="nav-item">
+                    <i class="fas fa-th-large"></i><span>ምድቦች</span>
+                </a>
+                <a href="favorites.html" class="nav-item">
+                    <i class="fas fa-heart"></i><span>የወደድኳቸው</span>
+                </a>
+                <button id="registerBtn" onclick="openAuthModal()">
+                    <i class="fas fa-user-plus"></i><span>መዝግብ</span>
+                </button>
+                <div id="userMenu">
+                    <div class="user-avatar-small" onclick="toggleUserMenu()">
+                        <span id="userInitials">U</span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Poem Detail -->
+    <main class="poem-detail-page">
+        <!-- Breadcrumb -->
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../index.html"><i class="fas fa-home"></i> መነሻ</a>
+            <span>/</span>
+            <a href="category-family.html">ስለ ቤተሰብ</a>
+            <span>/</span>
+            <span aria-current="page">ይቺ ናት የኔ እናት</span>
+        </nav>
+
+        <!-- Poem Article -->
+        <article class="poem-article" id="poemArticle">
+            <!-- Poem Header -->
+            <header class="poem-header-modern">
+                <span class="poem-category">
+                    <i class="fas fa-tag"></i> ስለ ቤተሰብ
+                </span>
+                <h1 class="poem-title-modern">ይቺ ናት የኔ እናት</h1>
+                <div class="poem-meta-modern">
+                    <div class="poem-author-info">
+                        <div class="author-avatar">
+                            <i class="fas fa-feather"></i>
+                        </div>
+                        <div>
+                            <div class="author-name">በ ቤተልሄም ሚካኤል</div>
+                            <div class="author-badge">ገጣሚ</div>
+                        </div>
+                    </div>
+                    <div class="poem-stats-quick">
+                        <span><i class="far fa-eye"></i> <span id="viewCount">0</span></span>
+                        <span><i class="far fa-clock"></i> <span id="readTime">1 ደቂቃ</span></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Poem Body -->
+            <div class="poem-content-modern" id="poemContent">
+                <p>
+                    የእናትነት መልኳ እልፍ ደግነቷ<br>
+                    የሀገር ተምሳሌት ድንቅ ማንነቷ<br>
+                    ፈገግታና ሀሴት ተስሏል ከፊቷ።
+                </p>
+
+                <p class="poem-refrain">ይቺ ናት የኔ እናት . . .</p>
+
+                <p>
+                    ቃሏ ማይታበይ ሀሰት የማያውቃት<br>
+                    ባለችበት ሁሉ የሰው መውደድ ያላት<br>
+                    ትንሹም ትልቁም መጥቶ የማያቅፋት
+                </p>
+
+                <p>
+                    ደስታዋ በግላጭ ጭንቀቷ በስውር<br>
+                    ልጆቿን አጥግባ ጦሟን የምታድር<br>
+                    ራሷን አቅልጣ ለሰው የምትኖር
+                </p>
+
+                <p class="poem-refrain">ይቺ ናት የኔ እናት . . .</p>
+            </div>
+
+            <!-- Action Bar -->
+            <div class="poem-actions-modern" id="poemActions">
+                <button class="action-btn-modern like-btn" data-poem-id="last1" aria-label="Like poem">
+                    <i class="far fa-heart"></i>
+                    <span class="like-count">0</span>
+                </button>
+                <button class="action-btn-modern favorite-btn" data-poem-id="last1" aria-label="Save poem">
+                    <i class="far fa-bookmark"></i>
+                    <span class="favorite-text">አስቀምጥ</span>
+                </button>
+                <button class="action-btn-modern share-btn" data-poem-id="last1" aria-label="Share poem">
+                    <i class="fas fa-share-alt"></i>
+                    <span>አጋራ</span>
+                </button>
+                <button class="action-btn-modern copy-btn" data-poem-id="last1" aria-label="Copy link">
+                    <i class="fas fa-link"></i>
+                    <span>ሊንክ</span>
+                </button>
+            </div>
+
+            <!-- Tags -->
+            <div class="poem-tags">
+                <a href="category-family.html" class="poem-tag"><i class="fas fa-tag"></i> ቤተሰብ</a>
+                <a href="category-family.html" class="poem-tag"><i class="fas fa-tag"></i> እናት</a>
+                <a href="category-family.html" class="poem-tag"><i class="fas fa-tag"></i> ፍቅር</a>
+            </div>
+        </article>
+
+        <!-- Author Card -->
+        <aside class="author-card">
+            <div class="author-card-avatar">
+                <i class="fas fa-feather"></i>
+            </div>
+            <div class="author-card-info">
+                <h3>ቤተልሄም ሚካኤል</h3>
+                <p class="author-card-bio">የኢትዮጵያ ገጣሚ እና ደራሲ። በርካታ ግጥሞችን አሳትማለች።</p>
+            </div>
+            <button class="author-follow-btn" onclick="showNotification('ተከታታይ ተጨምሯል! ✨','success')">
+                <i class="fas fa-user-plus"></i> ተከታተል
+            </button>
+        </aside>
+
+        <!-- Related Poems -->
+        <section class="related-poems">
+            <h2 class="related-title"><i class="fas fa-layer-group"></i> ተመሳሳይ ግጥሞች</h2>
+            <div class="related-grid" id="relatedPoems">
+                <!-- Loaded by JS from history/data service -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Fixed Footer Navigation -->
+    <footer class="footer-nav">
+        <div class="footer-nav-container">
+            <a href="../index.html" class="footer-nav-item">
+                <i class="fas fa-home"></i><span>መነሻ</span>
+            </a>
+            <a href="categories.html" class="footer-nav-item">
+                <i class="fas fa-th-large"></i><span>ምድቦች</span>
+            </a>
+            <a href="favorites.html" class="footer-nav-item">
+                <i class="fas fa-heart"></i><span>የወደድኳቸው</span>
+            </a>
+            <a href="profile.html" class="footer-nav-item">
+                <i class="fas fa-user"></i><span>መለያ</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Share Modal -->
+    <div class="modal" id="shareModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>ግጥሙን አጋራ</h3>
+                <button class="modal-close" onclick="closeShareModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="share-options">
+                    <button class="share-option" data-share="facebook">
+                        <i class="fab fa-facebook" style="color:#1877f2"></i>
+                        <span>ፌስቡክ</span>
+                    </button>
+                    <button class="share-option" data-share="telegram">
+                        <i class="fab fa-telegram" style="color:#0088cc"></i>
+                        <span>ቴሌግራም</span>
+                    </button>
+                    <button class="share-option" data-share="twitter">
+                        <i class="fab fa-twitter" style="color:#1da1f2"></i>
+                        <span>ትዊተር</span>
+                    </button>
+                    <button class="share-option" data-share="whatsapp">
+                        <i class="fab fa-whatsapp" style="color:#25d366"></i>
+                        <span>ዋትስአፕ</span>
+                    </button>
+                    <button class="share-option" data-share="copy">
+                        <i class="fas fa-link"></i>
+                        <span>ሊንክ ገልብጥ</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal (included so header works) -->
+    <div class="modal auth-modal" id="authModal">
+        <div class="modal-content">
+            <div class="auth-header">
+                <h3 id="authModalTitle">መለያ ይፍጠሩ</h3>
+                <p id="authDescription">የግጥም መንደርን ለማግኘት መለያ ይፍጠሩ</p>
+            </div>
+            <div class="auth-body">
+                <div class="auth-form active" id="registerForm">
+                    <div class="form-group">
+                        <label class="form-label">ሙሉ ስም</label>
+                        <input type="text" id="registerName" class="form-input" placeholder="ሙሉ ስምህ">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">ኢሜይል</label>
+                        <input type="email" id="registerEmail" class="form-input" placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">የይለፍ ቃል</label>
+                        <input type="password" id="registerPassword" class="form-input" placeholder="ቢያንስ 6 ፊደሎች">
+                    </div>
+                    <button class="auth-btn primary" onclick="registerWithEmail()">
+                        <i class="fas fa-user-plus"></i> መለያ ይፍጠሩ
+                    </button>
+                    <div class="auth-footer">
+                        <p>ቀድሞውኑ መለያ አለህ?
+                            <button class="auth-switch" onclick="showLoginForm()">ወደ መለያህ ግባ</button>
+                        </p>
+                    </div>
+                </div>
+                <div class="auth-form" id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label">ኢሜይል</label>
+                        <input type="email" id="loginEmail" class="form-input" placeholder="example@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">የይለፍ ቃል</label>
+                        <input type="password" id="loginPassword" class="form-input" placeholder="የይለፍ ቃልህ">
+                    </div>
+                    <button class="auth-btn primary" onclick="loginWithEmail()">
+                        <i class="fas fa-sign-in-alt"></i> ወደ መለያህ ግባ
+                    </button>
+                    <div class="auth-footer">
+                        <p>መለያ የሎትም?
+                            <button class="auth-switch" onclick="showRegisterForm()">መለያ ይፍጠሩ</button>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Dropdown -->
+    <div class="user-menu-dropdown" id="userDropdown">
+        <div class="user-info">
+            <div class="user-avatar-large" id="userAvatar"><span id="dropdownInitials">U</span></div>
+            <div class="user-details">
+                <div class="user-name" id="userName">User</div>
+                <div class="user-email" id="userEmail">user@example.com</div>
+            </div>
+        </div>
+        <div class="user-menu-items">
+            <a href="profile.html" class="user-menu-item"><i class="fas fa-user"></i> መለያ</a>
+            <a href="favorites.html" class="user-menu-item"><i class="fas fa-heart"></i> የወደድኳቸው</a>
+            <a href="reading-history.html" class="user-menu-item"><i class="fas fa-history"></i> የንባብ ታሪክ</a>
+            <div class="user-menu-divider"></div>
+            <button class="user-menu-item logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> ውጣ
+            </button>
+        </div>
+    </div>
+
+    <!-- ====== SCRIPTS (LOAD ORDER MATTERS) ====== -->
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-storage-compat.js"></script>
+
+    <!-- Firebase config MUST load first -->
+    <script src="../firebase-config.js"></script>
+    <script src="../auth-service.js"></script>
+    <script src="../auth-handlers.js"></script>
+    <script src="../data-service.js"></script>
+    <script src="../history-service.js"></script>
+
+    <!-- Page-specific logic -->
+    <script src="poem-page.js"></script>
+</body>
+</html>

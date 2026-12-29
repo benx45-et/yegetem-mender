@@ -1,0 +1,109 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #dddddd;
+}
+
+.item:last-child {
+    border-bottom: none;
+}
+
+.title {
+    font-size: 18px;
+    color: #333333;
+}
+
+.download-btn {
+    font-size: 24px;
+    text-decoration: none;
+    color: #2196F3;
+    transition: color 0.3s ease;
+}
+
+.download-btn:hover {
+    color: #0D47A1;
+}
+
+/* Popup message for no internet connection */
+.popup {
+    display: none; /* Initially hidden */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    background-color: #ff4444;
+    color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.popup.show {
+    display: block; /* Show when offline */
+}
+
+.popup-header {
+    font-size: 20px;
+    font-weight: bold;
+    padding: 10px;
+    background-color: #cc0000;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.popup-header .close-btn {
+    font-size: 20px;
+    cursor: pointer;
+    color: white;
+    transition: color 0.3s ease;
+}
+
+.popup-header .close-btn:hover {
+    color: #aaaaaa;
+}
+
+.popup-content {
+    padding: 20px;
+    font-size: 16px;
+    text-align: center;
+}
+
+.popup:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -60%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+

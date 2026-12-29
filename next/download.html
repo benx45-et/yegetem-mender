@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ማውረድ - የግጥም መንደር</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../styles/styles.css">
+    <style>
+        .download-page {
+            padding: 40px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .download-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .download-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .download-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .download-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .download-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        .download-description {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .download-stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .download-stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .download-btn.secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .download-btn.secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .drive-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .drive-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .drive-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #4285F4, #34A853);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .drive-info h3 {
+            margin: 0 0 5px 0;
+            color: var(--text);
+            font-size: 1.5rem;
+        }
+
+        .drive-info p {
+            margin: 0;
+            color: var(--text-light);
+        }
+
+        .drive-files {
+            display: grid;
+            gap: 20px;
+        }
+
+        .drive-file {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: var(--background);
+            border-radius: 15px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .drive-file:hover {
+            background: rgba(142, 68, 173, 0.1);
+            transform: translateX(5px);
+        }
+
+        .file-icon {
+            width: 50px;
+            height: 50px;
+            background: #4285F4;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .file-icon.pdf {
+            background: #F44336;
+        }
+
+        .file-icon.doc {
+            background: #4285F4;
+        }
+
+        .file-icon.zip {
+            background: #FF9800;
+        }
+
+        .file-info {
+            flex: 1;
+        }
+
+        .file-name {
+            font-weight: 500;
+            margin-bottom: 5px;
+            color: var(--text);
+        }
+
+        .file-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .file-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .file-btn:hover {
+            transform: scale(1.1);
+            background: var(--primary-dark);
+        }
+
+        .file-btn.secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .file-btn.secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .instructions-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .instructions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .instruction-step {
+            text-align: center;
+            padding: 25px;
+            background: var(--background);
+            border-radius: 15px;
+            transition: var(--transition);
+        }
+
+        .instruction-step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin: 0 auto 15px;
+            font-size: 1.2rem;
+        }
+
+        .step-title {
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .step-description {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 25px 0;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: var(--text);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--accent);
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .modal-footer {
+            padding: 0 25px 25px;
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+        }
+
+        .modal-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .modal-btn.primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .modal-btn.secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 768px) {
+            .download-options {
+                grid-template-columns: 1fr;
+            }
+
+            .drive-section, .instructions-section {
+                padding: 25px;
+            }
+
+            .drive-file {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+
+            .file-meta {
+                justify-content: center;
+            }
+
+            .file-actions {
+                justify-content: center;
+            }
+
+            .instructions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                width: 95%;
+                margin: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <a href="../index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-feather-alt logo-icon"></i>
+                    <span class="logo-text">የግጥም መንደር</span>
+                </a>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="nav-menu" id="navMenu">
+                <a href="pdf.html" class="nav-item">
+                    <i class="fas fa-file-pdf"></i>
+                    <span>PDF መጫን</span>
+                </a>
+                <a href="about.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>ስለ እኛ</span>
+                </a>
+                <a href="contact.html" class="nav-item">
+                    <i class="fas fa-comment"></i>
+                    <span>ለአስተያየት</span>
+                </a>
+                <a href="follow.html" class="nav-item">
+                    <i class="fas fa-heart"></i>
+                    <span>ይከተሉን</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Download Page -->
+    <section class="download-page">
+        <div class="page-header">
+            <h1 class="section-title">ግጥሞችን አውርድ</h1>
+            <p class="hero-subtitle">የግጥም ስብስቦችን በተለያዩ ቅርጸቶች ያውርዱ</p>
+        </div>
+
+        <!-- Download Options -->
+        <div class="download-options">
+            <div class="download-card">
+                <div class="download-icon">
+                    <i class="fas fa-file-pdf"></i>
+                </div>
+                <h3 class="download-title">PDF ስብስብ</h3>
+                <p class="download-description">
+                    የተሟላ የግጥም ስብስብ በPDF ፎርማት። በሁሉም መሳሪያዎች ለማንበብ ተስማሚ።
+                </p>
+                <div class="download-stats">
+                    <div class="download-stat">
+                        <div class="stat-number">250+</div>
+                        <div class="stat-label">ግጥሞች</div>
+                    </div>
+                    <div class="download-stat">
+                        <div class="stat-number">45MB</div>
+                        <div class="stat-label">መጠን</div>
+                    </div>
+                    <div class="download-stat">
+                        <div class="stat-number">1.2K</div>
+                        <div class="stat-label">አውርደዋል</div>
+                    </div>
+                </div>
+                <a href="#" class="download-btn" onclick="openDownloadModal('pdf')">
+                    <i class="fas fa-download"></i>
+                    PDF አውርድ
+                </a>
+            </div>
+
+            <div class="download-card">
+                <div class="download-icon">
+                    <i class="fas fa-file-word"></i>
+                </div>
+                <h3 class="download-title">ዎርድ ሰነድ</h3>
+                <p class="download-description">
+                    የግጥም ስብስብ በMicrosoft Word ፎርማት። ለማርትዕ እና ለማተም ተስማሚ።
+                </p>
+                <div class="download-stats">
+                    <div class="download-stat">
+                        <div class="stat-number">250+</div>
+                        <div class="stat-label">ግጥሞች</div>
+                    </div>
+                    <div class="download-stat">
+                        <div class="stat-number">38MB</div>
+                        <div class="stat-label">መጠን</div>
+                    </div>
+                    <div class="download-stat">
+                        <div class="stat-number">856</div>
+                        <div class="stat-label">አውርደዋል</div>
+                    </div>
+                </div>
+                <a href="#" class="download-btn" onclick="openDownloadModal('doc')">
+                    <i class="fas fa-download"></i>
+                    ዎርድ አውርድ
+                </a>
+            </div>
+
+            <div class="download-card">
+                <div class="download-icon">
+                    <i class="fas fa-file-archive"></i>
+                </div>
+                <h3 class="download-title">ሙሉ ስብስብ</h3>
+                <p class="download-description">
+                    ሁሉንም ግጥሞች እና ተጨማሪ መረጃዎች የያዘ የZIP ፋይል።
+                </p>
+                <div class="download-stats">
+                    <div class="download-stat">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">ግጥሞች</div>
+                    </div>
+                    <div class="download-stat">
+                        <div class="stat-number">120MB</div>
+                        <div class="stat-label">መጠን</div>
+                    </div>
+                    <div class="download-stat">
+                        <div class="stat-number">523</div>
+                        <div class="stat-label">አውርደዋል</div>
+                    </div>
+                </div>
+                <a href="#" class="download-btn" onclick="openDownloadModal('zip')">
+                    <i class="fas fa-download"></i>
+                    ሙሉ ስብስብ አውርድ
+                </a>
+            </div>
+        </div>
+
+        <!-- Google Drive Section -->
+        <div class="drive-section">
+            <div class="drive-header">
+                <div class="drive-icon">
+                    <i class="fab fa-google-drive"></i>
+                </div>
+                <div class="drive-info">
+                    <h3>Google Drive ማከማቻ</h3>
+                    <p>ሁሉም የግጥም ፋይሎች በGoogle Drive ላይ ይገኛሉ</p>
+                </div>
+            </div>
+
+            <div class="drive-files">
+                <div class="drive-file" onclick="openDriveFile('pdf-collection')">
+                    <div class="file-icon pdf">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="file-info">
+                        <div class="file-name">የኢትዮጵያ ግጥሞች ስብስብ.pdf</div>
+                        <div class="file-meta">
+                            <span><i class="fas fa-file"></i> 45.2 MB</span>
+                            <span><i class="fas fa-calendar"></i> የተሻሻለው፡ መጋቢት 1, 2024</span>
+                            <span><i class="fas fa-download"></i> 1,234 ጊዜ</span>
+                        </div>
+                    </div>
+                    <div class="file-actions">
+                        <button class="file-btn" onclick="event.stopPropagation(); downloadFromDrive('pdf-collection')">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button class="file-btn secondary" onclick="event.stopPropagation(); previewFile('pdf-collection')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="drive-file" onclick="openDriveFile('word-collection')">
+                    <div class="file-icon doc">
+                        <i class="fas fa-file-word"></i>
+                    </div>
+                    <div class="file-info">
+                        <div class="file-name">ዘመናዊ አማርኛ ግጥሞች.docx</div>
+                        <div class="file-meta">
+                            <span><i class="fas fa-file"></i> 38.7 MB</span>
+                            <span><i class="fas fa-calendar"></i> የተሻሻለው፡ የካቲት 25, 2024</span>
+                            <span><i class="fas fa-download"></i> 856 ጊዜ</span>
+                        </div>
+                    </div>
+                    <div class="file-actions">
+                        <button class="file-btn" onclick="event.stopPropagation(); downloadFromDrive('word-collection')">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button class="file-btn secondary" onclick="event.stopPropagation(); previewFile('word-collection')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="drive-file" onclick="openDriveFile('complete-collection')">
+                    <div class="file-icon zip">
+                        <i class="fas fa-file-archive"></i>
+                    </div>
+                    <div class="file-info">
+                        <div class="file-name">ሙሉ የግጥም መዝገበ ዕውቀት.zip</div>
+                        <div class="file-meta">
+                            <span><i class="fas fa-file"></i> 120.5 MB</span>
+                            <span><i class="fas fa-calendar"></i> የተሻሻለው፡ የካቲት 15, 2024</span>
+                            <span><i class="fas fa-download"></i> 523 ጊዜ</span>
+                        </div>
+                    </div>
+                    <div class="file-actions">
+                        <button class="file-btn" onclick="event.stopPropagation(); downloadFromDrive('complete-collection')">
+                            <i class="fas fa-download"></i>
+                        </button>
+                        <button class="file-btn secondary" onclick="event.stopPropagation(); previewFile('complete-collection')">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="https://drive.google.com/drive/folders/1ABC123def456GHI789jkl" 
+                   class="download-btn secondary" target="_blank" id="driveLink">
+                    <i class="fab fa-google-drive"></i>
+                    ሙሉ የGoogle Drive ማከማቻ ይመልከቱ
+                </a>
+            </div>
+        </div>
+
+        <!-- Instructions Section -->
+        <div class="instructions-section">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 10px;">የማውረድ መመሪያ</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 30px;">
+                ፋይሎችን በቀላሉ ለማውረድ እነዚህን ደረጃዎች ይከተሉ
+            </p>
+
+            <div class="instructions-grid">
+                <div class="instruction-step">
+                    <div class="step-number">1</div>
+                    <h4 class="step-title">ፋይል ምረጥ</h4>
+                    <p class="step-description">
+                        ከላይ ከቀረቡት አማራጮች ውስጥ የሚፈልጉትን ፋይል ይምረጡ
+                    </p>
+                </div>
+
+                <div class="instruction-step">
+                    <div class="step-number">2</div>
+                    <h4 class="step-title">ወደ Google Drive ይቀይሩ</h4>
+                    <p class="step-description">
+                        በ"ሙሉ የGoogle Drive ማከማቻ ይመልከቱ" ላይ ጠቅ ያድርጉ
+                    </p>
+                </div>
+
+                <div class="instruction-step">
+                    <div class="step-number">3</div>
+                    <h4 class="step-title">ፋይል አውርድ</h4>
+                    <p class="step-description">
+                        በGoogle Drive ላይ ቀኝ ጠቅ ያድርጉ እና "አውርድ" ይምረጡ
+                    </p>
+                </div>
+
+                <div class="instruction-step">
+                    <div class="step-number">4</div>
+                    <h4 class="step-title">በመሳሪያህ አከማች</h4>
+                    <p class="step-description">
+                        ፋይሉ በመሳሪያህ ላይ ከተመዘገበ በኋላ በማንኛውም ጊዜ ማንበብ ትችላለህ
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Modal -->
+    <div class="modal" id="downloadModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">ፋይል አውርድ</h3>
+                <button class="modal-close" onclick="closeDownloadModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage">ፋይሉን ለማውረድ ወደ Google Drive እየተዛወርን ነው...</p>
+                <div style="text-align: center; margin: 20px 0;">
+                    <i class="fab fa-google-drive" style="font-size: 3rem; color: #4285F4;"></i>
+                </div>
+                <p style="text-align: center; color: var(--text-light); font-size: 0.9rem;">
+                    በጥቂት ሰከንድ ውስጥ ወደ Google Drive ይቀየራል
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary" onclick="closeDownloadModal()">ሰርዝ</button>
+                <button class="modal-btn primary" id="modalActionBtn">ወደ Google Drive ይቀይሩ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fixed Footer Navigation -->
+    <footer class="footer-nav">
+        <div class="footer-nav-container">
+            <a href="../index.html" class="footer-nav-item">
+                <i class="fas fa-home"></i>
+                <span>መነሻ</span>
+            </a>
+            <a href="categories.html" class="footer-nav-item">
+                <i class="fas fa-th-large"></i>
+                <span>ምድቦች</span>
+            </a>
+            <a href="favorites.html" class="footer-nav-item">
+                <i class="fas fa-heart"></i>
+                <span>የወደድኳቸው</span>
+            </a>
+            <a href="profile.html" class="footer-nav-item">
+                <i class="fas fa-user"></i>
+                <span>መለያ</span>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Google Drive folder ID (this would be your actual Google Drive folder ID)
+        const DRIVE_FOLDER_ID = '1ABC123def456GHI789jkl';
+        const DRIVE_BASE_URL = 'https://drive.google.com/drive/folders/';
+
+        // File IDs for specific files (these would be your actual file IDs)
+        const DRIVE_FILES = {
+            'pdf-collection': '1XYZ789abc123DEF456ghi',
+            'word-collection': '2XYZ789abc123DEF456ghi', 
+            'complete-collection': '3XYZ789abc123DEF456ghi'
+        };
+
+        // Set the actual Google Drive link
+        document.getElementById('driveLink').href = DRIVE_BASE_URL + DRIVE_FOLDER_ID;
+
+        function openDownloadModal(fileType) {
+            const modal = document.getElementById('downloadModal');
+            const title = document.getElementById('modalTitle');
+            const message = document.getElementById('modalMessage');
+            const actionBtn = document.getElementById('modalActionBtn');
+
+            const fileInfo = {
+                'pdf': {
+                    title: 'PDF ስብስብ አውርድ',
+                    message: 'የግጥም ስብስብ ፒዲኤፍ ፋይልን ለማውረድ ወደ Google Drive ይቀይሩ።',
+                    fileId: DRIVE_FILES['pdf-collection']
+                },
+                'doc': {
+                    title: 'ዎርድ ሰነድ አውርድ',
+                    message: 'የግጥም ስብስብ ዎርድ ፋይልን ለማውረድ ወደ Google Drive ይቀይሩ።',
+                    fileId: DRIVE_FILES['word-collection']
+                },
+                'zip': {
+                    title: 'ሙሉ ስብስብ አውርድ',
+                    message: 'ሙሉ የግጥም ስብስብ ዚፕ ፋይልን ለማውረድ ወደ Google Drive ይቀይሩ።',
+                    fileId: DRIVE_FILES['complete-collection']
+                }
+            };
+
+            const info = fileInfo[fileType];
+            title.textContent = info.title;
+            message.textContent = info.message;
+            
+            actionBtn.onclick = function() {
+                redirectToDriveFile(info.fileId);
+            };
+
+            modal.classList.add('active');
+        }
+
+        function closeDownloadModal() {
+            document.getElementById('downloadModal').classList.remove('active');
+        }
+
+        function redirectToDriveFile(fileId) {
+            // Redirect to the specific Google Drive file
+            const driveFileUrl = `https://drive.google.com/file/d/${fileId}/view`;
+            window.open(driveFileUrl, '_blank');
+            closeDownloadModal();
+        }
+
+        function openDriveFile(fileKey) {
+            const fileId = DRIVE_FILES[fileKey];
+            if (fileId) {
+                const driveFileUrl = `https://drive.google.com/file/d/${fileId}/view`;
+                window.open(driveFileUrl, '_blank');
+            }
+        }
+
+        function downloadFromDrive(fileKey) {
+            const fileId = DRIVE_FILES[fileKey];
+            if (fileId) {
+                // Google Drive direct download link
+                const downloadUrl = `https://drive.google.com/uc?export=download&id=${fileId}`;
+                
+                // Create temporary link for download
+                const link = document.createElement('a');
+                link.href = downloadUrl;
+                link.target = '_blank';
+                link.download = getFileName(fileKey);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                // Show success message
+                showNotification('ፋይሉ እየተራወጠ ነው...');
+            }
+        }
+
+        function previewFile(fileKey) {
+            const fileId = DRIVE_FILES[fileKey];
+            if (fileId) {
+                const previewUrl = `https://drive.google.com/file/d/${fileId}/preview`;
+                window.open(previewUrl, '_blank', 'width=800,height=600');
+            }
+        }
+
+        function getFileName(fileKey) {
+            const fileNames = {
+                'pdf-collection': 'የኢትዮጵያ ግጥሞች ስብስብ.pdf',
+                'word-collection': 'ዘመናዊ አማርኛ ግጥሞች.docx',
+                'complete-collection': 'ሙሉ የግጥም መዝገበ ዕውቀት.zip'
+            };
+            return fileNames[fileKey] || 'download.file';
+        }
+
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: var(--primary);
+                color: white;
+                padding: 15px 20px;
+                border-radius: 10px;
+                box-shadow: var(--shadow);
+                z-index: 1001;
+                animation: slideInRight 0.3s ease;
+            `;
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-check-circle"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Add CSS for animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Close modal when clicking outside
+        document.getElementById('downloadModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeDownloadModal();
+            }
+        });
+    </script>
+    <script src="../styles/script.js"></script>
+</body>
+</html>
